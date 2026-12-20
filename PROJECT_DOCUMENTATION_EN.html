@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WaveIoT.tech — Technical Handover Documentation</title>
+    <meta
+      name="description"
+      content="Complete English technical handover documentation for the WaveIoT.tech bilingual website covering languages, frameworks, architecture, file inventory, assets, APIs, and deployment."
+    />
+    <style>
+      :root {
+        --wave-900: #10324f;
+        --wave-800: #16466d;
+        --wave-700: #1d5b8c;
+        --wave-600: #2b71a8;
+        --wave-200: #c8dae8;
+        --wave-100: #e6eff6;
+        --wave-50: #f2f7fb;
+        --dawn-50: #fcfdfe;
+        --dawn-100: #f6f7f9;
+        --dawn-200: #edf1f5;
+        --dawn-300: #dce3ec;
+        --dawn-600: #556677;
+        --dawn-700: #394857;
+        --dawn-900: #111c28;
+        --white: #ffffff;
+        --emerald-bg: #ecfdf5;
+        --emerald-fg: #065f46;
+        --emerald-border: #a7f3d0;
+        --amber-bg: #fffbeb;
+        --amber-fg: #92400e;
+        --amber-border: #fde68a;
+        --radius: 14px;
+        --radius-sm: 9px;
+        --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--dawn-100);
+        color: var(--dawn-900);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+
+      /* Sidebar Navigation */
+      aside.sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: var(--dawn-900);
+        color: #e8eef5;
+        padding: 28px 20px;
+        border-right: 1px solid #1e2d3d;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .brand-block {
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .brand-block .brand-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .brand-block .brand-sub {
+        font-size: 0.78rem;
+        color: var(--wave-200);
+        margin: 4px 0 0;
+      }
+
+      nav.toc {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      nav.toc .toc-group {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8ba3bb;
+        margin: 14px 0 6px 10px;
+        font-weight: 600;
+      }
+
+      nav.toc a {
+        color: #d5e1ec;
+        text-decoration: none;
+        font-size: 0.87rem;
+        padding: 8px 10px;
+        border-radius: 8px;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      nav.toc a:hover {
+        background: rgba(43, 113, 168, 0.25);
+        color: #ffffff;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.75rem;
+        color: #8ba3bb;
+      }
+
+      /* Main Content */
+      main.content {
+        padding: 40px 48px 80px;
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Hero Banner */
+      .hero {
+        background: linear-gradient(135deg, #0b233a 0%, #10324f 55%, #1d5b8c 100%);
+        color: #ffffff;
+        border-radius: 18px;
+        padding: 40px 44px;
+        box-shadow: 0 20px 48px -24px rgba(16, 50, 79, 0.45);
+        margin-bottom: 32px;
+      }
+
+      .hero .eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b7d7f0;
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.9rem, 3vw, 2.5rem);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 0 0 14px;
+      }
+
+      .hero p {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 1rem;
+        max-width: 72ch;
+        margin: 0;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+
+      .stat-card {
+        background: var(--white);
+        border: 1px solid var(--dawn-300);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+
+      .stat-card .stat-value {
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--wave-900);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .stat-card .stat-label {
+        font-size: 0.8rem;
+        color: var(--dawn-600);
+        margin-top: 4px;
+      }
+
+      section.doc-section {
+        background: var(--white);
+        border: 1px solid var(--dawn-300);
+        border-radius: var(--radius);
+        padding: 32px 34px;
+        margin-bottom: 24px;
+        scroll-margin-top: 24px;
+      }
+
+      section.doc-section h2 {
+        font-size: 1.45rem;
+        color: var(--wave-900);
+        letter-spacing: -0.02em;
+        margin: 0 0 8px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--dawn-200);
+      }
+
+      section.doc-section h3 {
+        font-size: 1.08rem;
+        color: var(--dawn-900);
+        margin: 24px 0 10px;
+      }
+
+      section.doc-section p {
+        color: var(--dawn-700);
+        margin: 10px 0;
+        font-size: 0.95rem;
+      }
+
+      .card-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .card-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .mini-card {
+        background: var(--dawn-50);
+        border: 1px solid var(--dawn-200);
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+      }
+
+      .mini-card h4 {
+        margin: 0 0 6px;
+        font-size: 0.95rem;
+        color: var(--wave-800);
+      }
+
+      .mini-card p,
+      .mini-card li {
+        font-size: 0.86rem;
+        color: var(--dawn-600);
+        margin: 0;
+      }
+
+      .mini-card ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+
+      /* Tables */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 14px;
+        border: 1px solid var(--dawn-200);
+        border-radius: var(--radius-sm);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.87rem;
+        text-align: left;
+      }
+
+      thead {
+        background: var(--wave-50);
+      }
+
+      th {
+        padding: 11px 14px;
+        font-weight: 600;
+        color: var(--wave-900);
+        border-bottom: 1px solid var(--wave-200);
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--dawn-200);
+        color: var(--dawn-700);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: var(--dawn-50);
+      }
+
+      /* Code & Tree Blocks */
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.83em;
+        background: var(--dawn-200);
+        color: var(--wave-900);
+        padding: 2px 6px;
+        border-radius: 5px;
+      }
+
+      pre {
+        background: #0c1b2a;
+        color: #e4edf6;
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.55;
+        padding: 18px 20px;
+        border-radius: var(--radius-sm);
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+
+      pre code {
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+      }
+
+      .callout {
+        border-radius: var(--radius-sm);
+        padding: 14px 18px;
+        margin-top: 16px;
+        font-size: 0.89rem;
+        border: 1px solid;
+      }
+
+      .callout.info {
+        background: var(--wave-50);
+        border-color: var(--wave-200);
+        color: var(--wave-900);
+      }
+
+      .callout.success {
+        background: var(--emerald-bg);
+        border-color: var(--emerald-border);
+        color: var(--emerald-fg);
+      }
+
+      .callout.warn {
+        background: var(--amber-bg);
+        border-color: var(--amber-border);
+        color: var(--amber-fg);
+      }
+
+      .swatch-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .swatch {
+        border: 1px solid var(--dawn-200);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--white);
+      }
+
+      .swatch .color {
+        height: 44px;
+      }
+
+      .swatch .meta {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+
+      .swatch .meta strong {
+        display: block;
+        color: var(--dawn-900);
+      }
+
+      .swatch .meta span {
+        font-family: var(--font-mono);
+        color: var(--dawn-600);
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--wave-100);
+        color: var(--wave-800);
+        white-space: nowrap;
+      }
+
+      .badge.prod {
+        background: var(--emerald-bg);
+        color: var(--emerald-fg);
+      }
+
+      .badge.dev {
+        background: var(--dawn-200);
+        color: var(--dawn-700);
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0;
+      }
+
+      .checklist li {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--dawn-200);
+        font-size: 0.9rem;
+        color: var(--dawn-700);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .checklist li:last-child {
+        border-bottom: none;
+      }
+
+      .check-box {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid var(--wave-600);
+        border-radius: 4px;
+        margin-top: 3px;
+        flex-shrink: 0;
+      }
+
+      footer.doc-footer {
+        text-align: center;
+        color: var(--dawn-600);
+        font-size: 0.82rem;
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--dawn-300);
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        aside.sidebar {
+          position: relative;
+          height: auto;
+          border-right: none;
+          border-bottom: 1px solid #1e2d3d;
+        }
+        nav.toc {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        }
+        nav.toc .toc-group {
+          grid-column: 1 / -1;
+        }
+        main.content {
+          padding: 24px 20px 60px;
+        }
+        .stats-grid,
+        .card-grid-2,
+        .card-grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 28px 24px;
+        }
+        section.doc-section {
+          padding: 24px 20px;
+        }
+      }
+
+      /* Print Support */
+      @media print {
+        aside.sidebar {
+          display: none;
+        }
+        .layout {
+          display: block;
+        }
+        main.content {
+          max-width: none;
+          padding: 0;
+        }
+        section.doc-section,
+        .hero {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="brand-name">WaveIoT.tech</p>
+          <p class="brand-sub">Client Technical Handover</p>
+        </div>
+
+        <nav class="toc" aria-label="Documentation sections">
+          <span class="toc-group">Overview</span>
+          <a href="#overview">1. Executive Overview</a>
+          <a href="#tech-stack">2. Languages &amp; Tech Stack</a>
+          <a href="#dependencies">3. Installed Dependencies</a>
+
+          <span class="toc-group">Codebase</span>
+          <a href="#structure">4. Directory Structure</a>
+          <a href="#architecture">5. Routing, i18n &amp; SEO</a>
+          <a href="#files">6. Complete File Inventory</a>
+          <a href="#engine-3d">7. Interactive 3D Engine</a>
+
+          <span class="toc-group">Assets &amp; Ops</span>
+          <a href="#assets">8. Media &amp; Design Resources</a>
+          <a href="#backend">9. Express Server &amp; APIs</a>
+          <a href="#deployment">10. Local Setup &amp; Deployment</a>
+          <a href="#handover">11. Handover Checklist</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          WaveIoT.tech B.V.<br />
+          High Tech Campus 5<br />
+          5656 AE Eindhoven, NL<br /><br />
+          Self-contained offline document<br />
+          (Print-ready via Ctrl/Cmd + P)
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="hero">
+          <p class="eyebrow">Technical Handover Documentation · Version 1.0</p>
+          <h1>WaveIoT.tech Web Platform</h1>
+          <p>
+            A complete engineering guide to the bilingual (English &amp; Dutch) WaveIoT.tech
+            website. This document details every programming language, framework, package,
+            source file, interactive 3D module, media asset, API endpoint, security policy,
+            and production deployment step required to maintain and scale the project.
+          </p>
+        </header>
+
+        <div class="stats-grid" aria-label="Repository summary metrics">
+          <div class="stat-card">
+            <div class="stat-value">4 Pages</div>
+            <div class="stat-label">Home, Product, About, Careers (+ 3 job views)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">31 Modules</div>
+            <div class="stat-label">UI, showcase &amp; Three.js 3D components</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">EN / NL</div>
+            <div class="stat-label">Fully typed bilingual copy &amp; SEO metadata</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">10.34 MB</div>
+            <div class="stat-label">Total media &amp; 3D GLB assets (all active)</div>
+          </div>
+        </div>
+
+        <!-- 1. Executive Overview -->
+        <section id="overview" class="doc-section">
+          <h2>1. Executive Overview</h2>
+          <p>
+            The <strong>WaveIoT.tech</strong> web application is a responsive, bilingual
+            (English and Dutch) marketing and product showcase site featuring an interactive,
+            browser-based 3D eye-tracking workstation. It is engineered as a modern
+            single-page application (SPA) served by a hardened Node.js Express backend.
+          </p>
+
+          <div class="card-grid-3">
+            <div class="mini-card">
+              <h4>Core Purpose</h4>
+              <p>
+                Present WaveIoT.tech's dual-axis optical eye-tracking hardware, architecture,
+                Eindhoven headquarters (High Tech Campus 5), and open engineering positions.
+              </p>
+            </div>
+            <div class="mini-card">
+              <h4>Client-Side 3D</h4>
+              <p>
+                The interactive workstation runs entirely inside the visitor's browser via
+                WebGL and Three.js—no server GPU is required for hosting.
+              </p>
+            </div>
+            <div class="mini-card">
+              <h4>Production Security</h4>
+              <p>
+                Express enforces a strict <code>Host</code> allowlist, Content Security Policy
+                (CSP), HSTS, rate limiting, honeypot spam protection, and Brotli/Gzip caching.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <strong>Company Information Configured in Source:</strong>
+            WaveIoT.tech B.V. · High Tech Campus 5, 5656 AE Eindhoven, Netherlands ·
+            <code>info@waveiot.tech</code> · <code>+31647200179</code> ·
+            <code>BTW: 862410897B01</code> · <code>KVK: 82284148</code> ·
+            Coordinates: <code>51.4112° N, 5.4581° E</code>.
+          </div>
+        </section>
+
+        <!-- 2. Languages & Tech Stack -->
+        <section id="tech-stack" class="doc-section">
+          <h2>2. Programming Languages &amp; Tech Stack</h2>
+          <p>
+            The codebase uses strict TypeScript across both frontend components and the
+            Express server, paired with modern web standards and zero legacy runtime dependencies.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Technology</th>
+                  <th>Role in Project</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Languages</strong></td>
+                  <td>TypeScript, TSX, HTML5, CSS3, XML</td>
+                  <td>Primary application code (<code>.ts</code> / <code>.tsx</code>), styling, entry markup, and <code>sitemap.xml</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>UI Framework</strong></td>
+                  <td>React 19</td>
+                  <td>Component architecture, hooks, lazy code-splitting, <code>Suspense</code>, and top-level <code>ErrorBoundary</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Build Tool</strong></td>
+                  <td>Vite 8 (ES2022 target)</td>
+                  <td>Fast dev middleware, asset bundling, production CSP injection, and manual vendor chunk splitting.</td>
+                </tr>
+                <tr>
+                  <td><strong>Styling</strong></td>
+                  <td>Tailwind CSS v4 (<code>@tailwindcss/vite</code>)</td>
+                  <td>Utility-first styling with custom Wave Blue &amp; Dawn Ash theme tokens in <code>src/index.css</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>3D Graphics</strong></td>
+                  <td>Three.js (<code>three@^0.187.0</code>)</td>
+                  <td>WebGL rendering, GLTF/GLB avatar loading, camera orbit controls, HDR environment, and procedural canvas textures.</td>
+                </tr>
+                <tr>
+                  <td><strong>Animations</strong></td>
+                  <td>Motion (<code>motion/react</code>)</td>
+                  <td>Accessible route transitions, tab reveals, gallery transitions, and reduced-motion support via <code>MotionConfig</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Icons</strong></td>
+                  <td>Lucide React</td>
+                  <td>Crisp vector UI icons tree-shaken into a dedicated <code>vendor-icons</code> bundle chunk.</td>
+                </tr>
+                <tr>
+                  <td><strong>Backend Server</strong></td>
+                  <td>Node.js 22 LTS + Express 4</td>
+                  <td>Static serving with Brotli/Gzip cache, security headers, SPA fallback, and validated REST form endpoints.</td>
+                </tr>
+                <tr>
+                  <td><strong>Email Service</strong></td>
+                  <td>Resend REST API (via <code>fetch</code>)</td>
+                  <td>Server-side outbound delivery for Contact, Newsletter, and Product Release Dossier forms when configured.</td>
+                </tr>
+                <tr>
+                  <td><strong>Browser APIs</strong></td>
+                  <td>WebGL, Web Speech API, Clipboard, IntersectionObserver, ResizeObserver</td>
+                  <td>3D scene rendering, English narration with lip-sync visemes, copy-address button, and scroll/viewport observers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Typography</strong></td>
+                  <td>Google Fonts (<code>Plus Jakarta Sans</code>, <code>DM Sans</code>)</td>
+                  <td>Loaded in <code>index.html</code> with display/sans font variable mappings in <code>src/index.css</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Installed Dependencies -->
+        <section id="dependencies" class="doc-section">
+          <h2>3. Installed Dependencies (<code>package.json</code>)</h2>
+          <p>
+            Every package listed in <code>package.json</code> is actively used for runtime
+            functionality, compilation, or type checking. Unused packages have been removed.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>react</code></td>
+                  <td><code>^19.0.1</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>Core React UI library</td>
+                </tr>
+                <tr>
+                  <td><code>react-dom</code></td>
+                  <td><code>^19.0.1</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>DOM renderer for React 19</td>
+                </tr>
+                <tr>
+                  <td><code>three</code></td>
+                  <td><code>^0.187.0</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>3D WebGL engine, GLTFLoader, OrbitControls, RoomEnvironment</td>
+                </tr>
+                <tr>
+                  <td><code>@types/three</code></td>
+                  <td><code>^0.187.0</code></td>
+                  <td><span class="badge prod">Dependency</span></td>
+                  <td>TypeScript definitions for Three.js</td>
+                </tr>
+                <tr>
+                  <td><code>motion</code></td>
+                  <td><code>^15.0.3</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>Declarative React animations and page transitions (<code>motion/react</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>lucide-react</code></td>
+                  <td><code>^0.546.0</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>Standardized SVG icon set</td>
+                </tr>
+                <tr>
+                  <td><code>express</code></td>
+                  <td><code>^4.21.2</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>HTTP server, middleware, REST API, and static file handler</td>
+                </tr>
+                <tr>
+                  <td><code>dotenv</code></td>
+                  <td><code>^17.2.3</code></td>
+                  <td><span class="badge prod">Runtime</span></td>
+                  <td>Loads environment variables from <code>.env</code> in <code>server.ts</code></td>
+                </tr>
+                <tr>
+                  <td><code>@tailwindcss/vite</code></td>
+                  <td><code>^4.3.3</code></td>
+                  <td><span class="badge prod">Build</span></td>
+                  <td>Tailwind CSS v4 Vite integration plugin</td>
+                </tr>
+                <tr>
+                  <td><code>@vitejs/plugin-react</code></td>
+                  <td><code>^6.1.1</code></td>
+                  <td><span class="badge prod">Build</span></td>
+                  <td>React Fast Refresh and JSX transformation for Vite</td>
+                </tr>
+                <tr>
+                  <td><code>vite</code></td>
+                  <td><code>^8.3.0</code></td>
+                  <td><span class="badge prod">Build</span></td>
+                  <td>Development middleware server and production bundler</td>
+                </tr>
+                <tr>
+                  <td><code>typescript</code></td>
+                  <td><code>^7.0.2</code></td>
+                  <td><span class="badge dev">Dev</span></td>
+                  <td>Strict static type checking (<code>npm run lint</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>tsx</code></td>
+                  <td><code>^4.21.0</code></td>
+                  <td><span class="badge dev">Dev</span></td>
+                  <td>Runs <code>server.ts</code> directly with TypeScript support</td>
+                </tr>
+                <tr>
+                  <td><code>tailwindcss</code> / <code>autoprefixer</code></td>
+                  <td><code>^4.3.3</code> / <code>^10.4.21</code></td>
+                  <td><span class="badge dev">Dev</span></td>
+                  <td>CSS utility compilation and vendor prefixing</td>
+                </tr>
+                <tr>
+                  <td><code>esbuild</code></td>
+                  <td><code>^0.25.0</code></td>
+                  <td><span class="badge dev">Dev</span></td>
+                  <td>Fast JavaScript/TypeScript bundling dependency</td>
+                </tr>
+                <tr>
+                  <td><code>@types/express</code>, <code>@types/node</code>, <code>@types/react</code>, <code>@types/react-dom</code></td>
+                  <td><code>^4.17</code> / <code>^22.14</code> / <code>^19.3</code></td>
+                  <td><span class="badge dev">Dev</span></td>
+                  <td>TypeScript type definitions for Express, Node.js, and React</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. Directory Structure -->
+        <section id="structure" class="doc-section">
+          <h2>4. Project Directory Structure</h2>
+          <p>
+            The project follows a clean, modular separation between server entry logic, static
+            public runtime assets, bundled source imagery, pages, reusable UI components, and
+            internationalization data.
+          </p>
+
+          <pre><code>waveiot-website/
+├── index.html                        # HTML entry point, OG/Twitter tags &amp; JSON-LD schema
+├── package.json                      # Package metadata, scripts &amp; dependencies
+├── tsconfig.json                     # TypeScript compiler options (ES2022, strict bundler)
+├── vite.config.ts                    # Vite config, production CSP &amp; manual chunk splits
+├── server.ts                         # Express server, security middleware &amp; form APIs
+├── .env.example                      # Template for runtime &amp; Resend email env vars
+├── .gitignore                        # Git ignore rules
+├── README.md                         # Quick-start engineering overview
+├── PROJECT_DOCUMENTATION_EN.html     # This complete English handover guide
+│
+├── public/                           # Served directly at site root without bundling
+│   ├── _headers                      # Security &amp; cache headers for static hosts/CDNs
+│   ├── robots.txt                    # Search engine crawl directives
+│   ├── sitemap.xml                   # EN/NL sitemap with hreflang alternates
+│   ├── models/
+│   │   └── operator.glb              # 3D operator avatar mesh &amp; rig (4.50 MB)
+│   └── assets/media/                 # 7 section-organized WebP media &amp; logos (~293 KB)
+│
+└── src/
+    ├── main.tsx                      # Entry point mounting &lt;App /&gt; inside &lt;ErrorBoundary /&gt;
+    ├── App.tsx                       # Bilingual shell, routing, SEO sync &amp; lazy pages
+    ├── index.css                     # Tailwind CSS v4 @theme tokens &amp; custom utilities
+    ├── assets/images/                # 26 section-organized Vite-bundled WebP images (1.78 MB)
+    ├── data/
+    │   └── careersData.ts            # Typed EN/NL job postings &amp; application copy
+    ├── i18n/
+    │   └── translations.ts           # Complete EN/NL UI strings, nav, footer &amp; specs
+    ├── utils/
+    │   ├── assetPreloader.ts         # Priority &amp; idle background image/model caching
+    │   ├── formClient.ts             # Client-side validation &amp; fetch wrapper for APIs
+    │   └── routePrefetch.ts          # Dynamic import prefetching for lazy page chunks
+    ├── pages/
+    │   ├── HomePage.tsx              # Hero, marquee, 3D scene, pillars, accordion &amp; newsletter
+    │   ├── ProductPage.tsx           # Architecture, DOF bento, spec matrix &amp; release dossier
+    │   ├── AboutPage.tsx             # Eindhoven story, team gallery, campus showcase &amp; contact
+    │   └── CareersPage.tsx           # Careers listing &amp; role detail routing
+    └── components/                   # 31 modular UI, showcase &amp; Three.js 3D files</code></pre>
+        </section>
+
+        <!-- 5. Architecture: Routing, i18n & SEO -->
+        <section id="architecture" class="doc-section">
+          <h2>5. Application Architecture, Routing, i18n &amp; SEO</h2>
+
+          <div class="card-grid-2">
+            <div class="mini-card">
+              <h4>Hybrid Client-Side Routing</h4>
+              <p>
+                Implemented natively in <code>src/App.tsx</code> without an external router
+                library to minimize bundle size:
+              </p>
+              <ul>
+                <li><strong>Hash routes:</strong> <code>#home</code>, <code>#product</code>, <code>#about</code></li>
+                <li><strong>Pathname routes:</strong> <code>/careers</code> and <code>/careers/:slug</code></li>
+                <li><strong>Valid job slugs:</strong> <code>master-graduation-internship</code>, <code>senior-embedded-engineer</code>, <code>electrical-engineering-assistant</code></li>
+                <li><strong>404 handling:</strong> Unknown paths render a styled recovery page with <code>noindex, nofollow</code>.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>Bilingual State (<code>EN</code> / <code>NL</code>)</h4>
+              <p>
+                Language selection resolves from <code>?lang=en|nl</code> URL parameter,
+                falls back to <code>localStorage</code> key <code>waveiot_language</code>, and
+                defaults to English (<code>en</code>).
+              </p>
+              <ul>
+                <li>Updates <code>&lt;html lang="..."&gt;</code>, <code>document.title</code>, OpenGraph, Twitter Cards, and canonical links dynamically.</li>
+                <li>All strings are strictly typed via <code>TranslationContent</code> in <code>src/i18n/translations.ts</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Vite Production Chunk Splitting (<code>vite.config.ts</code>)</h3>
+          <p>
+            To optimize initial paint and long-term browser caching, production builds split
+            heavy vendor libraries into separate immutable chunks:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Chunk Name</th>
+                  <th>Included Packages / Code</th>
+                  <th>Loading Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>vendor-react</code></td>
+                  <td><code>react</code>, <code>react-dom</code>, <code>scheduler</code></td>
+                  <td>Loaded on initial boot, cached long-term</td>
+                </tr>
+                <tr>
+                  <td><code>vendor-three</code></td>
+                  <td><code>three</code> and Three.js addons</td>
+                  <td>Lazy-loaded only when the 3D scene chunk mounts</td>
+                </tr>
+                <tr>
+                  <td><code>vendor-motion</code></td>
+                  <td><code>motion</code> / <code>framer-motion</code></td>
+                  <td>Loaded on initial boot for smooth transitions</td>
+                </tr>
+                <tr>
+                  <td><code>vendor-icons</code></td>
+                  <td><code>lucide-react</code></td>
+                  <td>Tree-shaken SVG icon bundle</td>
+                </tr>
+                <tr>
+                  <td>Lazy Route Chunks</td>
+                  <td><code>ProductPage</code>, <code>AboutPage</code>, <code>CareersPage</code>, <code>EyeTrackerScene</code></td>
+                  <td>Prefetched on hover/focus and during browser idle time via <code>routePrefetch.ts</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Complete File Inventory -->
+        <section id="files" class="doc-section">
+          <h2>6. Complete Source File Inventory</h2>
+          <p>
+            Verified line counts and responsibilities for every code and configuration file in
+            the repository.
+          </p>
+
+          <h3>Root Configuration &amp; Server</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Lines</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>index.html</code></td>
+                  <td>94</td>
+                  <td>Document root, font preconnects, white logo preload, SEO/OG/Twitter meta tags, and Schema.org JSON-LD graph (Organization + Product).</td>
+                </tr>
+                <tr>
+                  <td><code>server.ts</code></td>
+                  <td>769</td>
+                  <td>Express server: Host allowlist, CSP/HSTS/security headers, sensitive-path blocker, rate-limited form APIs, Resend integration, Vite dev middleware, and Brotli/Gzip production static serving.</td>
+                </tr>
+                <tr>
+                  <td><code>vite.config.ts</code></td>
+                  <td>136</td>
+                  <td>Vite 8 configuration, React/Tailwind plugins, build-time CSP injection, vendor chunk splitting, dependency pre-bundling, and dev server rules.</td>
+                </tr>
+                <tr>
+                  <td><code>src/main.tsx</code></td>
+                  <td>16</td>
+                  <td>Application entry point mounting <code>&lt;App /&gt;</code> inside the top-level <code>&lt;ErrorBoundary /&gt;</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>src/App.tsx</code></td>
+                  <td>466</td>
+                  <td>Root layout shell managing bilingual state, hybrid routing, dynamic SEO sync, idle asset/route prefetching, route sweep progress bar, and lazy routes.</td>
+                </tr>
+                <tr>
+                  <td><code>src/index.css</code></td>
+                  <td>405</td>
+                  <td>Tailwind CSS v4 import, Wave Blue &amp; Dawn Ash <code>@theme</code> color/font variables, optical band gradients, grid/dot backgrounds, and keyframe animations.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Pages (<code>src/pages/</code>)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Lines</th>
+                  <th>Sections &amp; Responsibilities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>HomePage.tsx</code></td>
+                  <td>609</td>
+                  <td>Full-viewport hero, kinematic marquee, lazy 3D <code>EyeTrackerScene</code>, 3-pillar spotlights, <code>OpticalAsciiTiles</code>, engineering accordion, motion tips, and newsletter bar.</td>
+                </tr>
+                <tr>
+                  <td><code>ProductPage.tsx</code></td>
+                  <td>346</td>
+                  <td>Product hero, <code>ProductDofBento</code>, <code>CognitiveFeatureTabs</code>, <code>WebsiteSystemArchitecture</code>, <code>ProductSpecMatrix</code>, and <code>ProductReleaseDossierCard</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>AboutPage.tsx</code></td>
+                  <td>602</td>
+                  <td>Company story hero, principles, <code>TeamScrollGallery</code>, <code>CampusShowcase</code>, and balanced <code>#about-contact</code> grid with contact card, dark contact form, and full-width panoramic map card.</td>
+                </tr>
+                <tr>
+                  <td><code>CareersPage.tsx</code></td>
+                  <td>535</td>
+                  <td>Careers hero (responsive desktop/mobile optics imagery), open roles directory, filtering, and routing into <code>CareerJobDetail</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Data, Translations &amp; Utilities</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Lines</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>src/i18n/translations.ts</code></td>
+                  <td>1,548</td>
+                  <td>Complete typed English &amp; Dutch dictionary for navigation, hero text, 3D scene controls, product specs, team bios, contact info, form messages, and footer copy.</td>
+                </tr>
+                <tr>
+                  <td><code>src/data/careersData.ts</code></td>
+                  <td>1,070</td>
+                  <td>Structured EN/NL definitions for all 3 career roles, responsibilities, requirements, benefits, and slug validation (<code>isCareerSlug</code>).</td>
+                </tr>
+                <tr>
+                  <td><code>src/utils/assetPreloader.ts</code></td>
+                  <td>170</td>
+                  <td>In-memory decoded image cache, critical asset preloader, network-aware idle background warmer, and <code>operator.glb</code> warmup on desktop home route.</td>
+                </tr>
+                <tr>
+                  <td><code>src/utils/routePrefetch.ts</code></td>
+                  <td>144</td>
+                  <td>Dynamic ES import loaders and hover/idle prefetch helpers for <code>ProductPage</code>, <code>AboutPage</code>, and <code>CareersPage</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>src/utils/formClient.ts</code></td>
+                  <td>107</td>
+                  <td>Client-side email validation and typed <code>submitWebsiteForm()</code> helper handling <code>sent</code>, <code>duplicate</code>, <code>rate_limited</code>, <code>validation_error</code>, and <code>unavailable</code> states.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>UI &amp; Interactive Showcase Components (<code>src/components/</code> — 21 files)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Lines</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>Header.tsx</code></td><td>289</td><td>Fixed top navigation bar adapting from dark-hero transparent to frosted glass, with EN/NL toggle, scroll progress bar, and mobile drawer.</td></tr>
+                <tr><td><code>Footer.tsx</code></td><td>161</td><td>Structured footer with brand mark, quick links, legal/registration info, and language switcher.</td></tr>
+                <tr><td><code>BrandLogo.tsx</code></td><td>91</td><td>Renders light/dark WebP logo from <code>/assets/media/</code> with inline SVG wordmark fallback on error.</td></tr>
+                <tr><td><code>PrecisionButton.tsx</code></td><td>45</td><td>Primary/secondary accessible CTA button styling consistent across all pages.</td></tr>
+                <tr><td><code>ErrorBoundary.tsx</code></td><td>67</td><td>React class boundary catching route or WebGL runtime errors with a retry button.</td></tr>
+                <tr><td><code>EyeTrackingLoader.tsx</code></td><td>175</td><td>Custom animated waveform-eye SVG loader shown during lazy route and 3D model loading.</td></tr>
+                <tr><td><code>ResilientImage.tsx</code></td><td>109</td><td>Progressive image component backed by <code>decodedImageCache</code> with branded SVG fallback on load failure.</td></tr>
+                <tr><td><code>KinematicMarquee.tsx</code></td><td>59</td><td>Seamless horizontal specification ticker strip beneath the home hero.</td></tr>
+                <tr><td><code>SpotlightCard.tsx</code></td><td>159</td><td>Interactive spotlight card for the 3-pillar engineering overview.</td></tr>
+                <tr><td><code>OpticalAsciiTiles.tsx</code></td><td>328</td><td>Viewport-aware animated optical tile visual honoring <code>prefers-reduced-motion</code>.</td></tr>
+                <tr><td><code>EngineeringAccordion.tsx</code></td><td>241</td><td>Expandable System Breakdown accordion wired to 3D scene camera presets.</td></tr>
+                <tr><td><code>ProductDofBento.tsx</code></td><td>408</td><td>Bento showcase explaining the 2-DOF rail and optical geometry.</td></tr>
+                <tr><td><code>CognitiveFeatureTabs.tsx</code></td><td>211</td><td>Animated tabbed feature switcher on the Product page.</td></tr>
+                <tr><td><code>WebsiteSystemArchitecture.tsx</code></td><td>173</td><td>Interactive architecture overview cards and subsystem highlights.</td></tr>
+                <tr><td><code>ProductSpecMatrix.tsx</code></td><td>328</td><td>Animated technical specification matrix with viewport intersection reveals.</td></tr>
+                <tr><td><code>ProductReleaseDossierCard.tsx</code></td><td>291</td><td>Release dossier request form wired to <code>POST /api/product-release</code>.</td></tr>
+                <tr><td><code>TeamScrollGallery.tsx</code></td><td>453</td><td>Interactive team member portrait showcase on the About page.</td></tr>
+                <tr><td><code>CampusShowcase.tsx</code></td><td>426</td><td>4-slide High Tech Campus 5 gallery with lightbox viewer (EN/NL captions).</td></tr>
+                <tr><td><code>InteractiveLocationCard.tsx</code></td><td>180</td><td>Full-width panoramic Eindhoven location card toggling between Google Maps screenshot and campus photo, plus copy-address button.</td></tr>
+                <tr><td><code>CareerJobDetail.tsx</code></td><td>501</td><td>Full detail layout for individual career role pages and application actions.</td></tr>
+                <tr><td><code>MobileExploreGlassHint.tsx</code></td><td>98</td><td>Subtle mobile touch hint overlay displayed inside the 3D scene viewport.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Interactive 3D Engine -->
+        <section id="engine-3d" class="doc-section">
+          <h2>7. Interactive 3D Engine (Three.js — 10 modules)</h2>
+          <p>
+            The interactive workstation scene is modularized into 10 dedicated TypeScript files
+            inside <code>src/components/</code>. The 3D avatar is loaded from
+            <code>public/models/operator.glb</code> (4.50 MB), while the desk, triple monitors,
+            dual-axis aluminum rail, camera carriage, keyboard, mouse, lighting, and animated
+            screen heatmaps are constructed procedurally in Three.js.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Lines</th>
+                  <th>Responsibility</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>EyeTrackerScene.tsx</code></td><td>4,635</td><td>Main React Three.js orchestrator: WebGL renderer, scene assembly, rail/gimbal kinematics, camera presets, mode switcher, narration controls, and HUD.</td></tr>
+                <tr><td><code>eyeTrackerTextures.ts</code></td><td>2,488</td><td>Procedural CanvasTexture generators for triple-monitor UIs, gaze heatmaps, reading metrics, nature scenes, and brand markings.</td></tr>
+                <tr><td><code>realisticOperator.ts</code></td><td>1,895</td><td>Configures the loaded GLB operator skeleton, eye gaze tracking, head motion, breathing, blinking, and posture rig.</td></tr>
+                <tr><td><code>speechVisemes.ts</code></td><td>856</td><td>Web Speech API female English narration driver with synchronized mouth viseme weights.</td></tr>
+                <tr><td><code>touchTypingController.ts</code></td><td>703</td><td>Realistic multi-finger hand/arm IK animation for keyboard typing sessions.</td></tr>
+                <tr><td><code>mouseCursorController.ts</code></td><td>576</td><td>Synchronizes hand movement on the desk mouse with virtual screen cursor paths.</td></tr>
+                <tr><td><code>humanActivityOrchestrator.ts</code></td><td>450</td><td>Coordinates ambient operator behaviors (reading, typing, mouse use, screen switching).</td></tr>
+                <tr><td><code>mobileExplorationStateMachine.ts</code></td><td>421</td><td>Touch-friendly gesture and camera exploration controller for coarse-pointer mobile devices.</td></tr>
+                <tr><td><code>workstationCamera.ts</code></td><td>223</td><td>Smoothly interpolates camera presets (<code>behind_user</code>, <code>camera_closeup</code>, <code>camera_chase</code>, etc.).</td></tr>
+                <tr><td><code>operatorModelCache.ts</code></td><td>143</td><td>Singleton GLTF loader/cache using <code>SkeletonUtils</code> to prevent re-downloading <code>operator.glb</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. Assets & Design Resources -->
+        <section id="assets" class="doc-section">
+          <h2>8. Brand Palette, Media Assets &amp; 3D Resources</h2>
+
+          <h3>Brand Color Tokens (<code>src/index.css</code>)</h3>
+          <div class="swatch-row">
+            <div class="swatch"><div class="color" style="background:#10324f"></div><div class="meta"><strong>Wave 900</strong><span>#10324f</span></div></div>
+            <div class="swatch"><div class="color" style="background:#16466d"></div><div class="meta"><strong>Wave 800</strong><span>#16466d</span></div></div>
+            <div class="swatch"><div class="color" style="background:#1d5b8c"></div><div class="meta"><strong>Wave 700</strong><span>#1d5b8c</span></div></div>
+            <div class="swatch"><div class="color" style="background:#2b71a8"></div><div class="meta"><strong>Wave 600</strong><span>#2b71a8</span></div></div>
+            <div class="swatch"><div class="color" style="background:#e6eff6"></div><div class="meta"><strong>Wave 100</strong><span>#e6eff6</span></div></div>
+            <div class="swatch"><div class="color" style="background:#f6f7f9"></div><div class="meta"><strong>Dawn 100</strong><span>#f6f7f9</span></div></div>
+            <div class="swatch"><div class="color" style="background:#556677"></div><div class="meta"><strong>Dawn 600</strong><span>#556677</span></div></div>
+            <div class="swatch"><div class="color" style="background:#111c28"></div><div class="meta"><strong>Dawn 900</strong><span>#111c28</span></div></div>
+          </div>
+
+          <h3>Public Static Assets (<code>public/</code> — 4.79 MB total)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Path</th>
+                  <th>Size</th>
+                  <th>Where Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>public/models/operator.glb</code></td><td>4.50 MB</td><td>3D operator avatar loaded by <code>operatorModelCache.ts</code></td></tr>
+                <tr><td><code>public/assets/media/walkthrough/pupil-optics-lens.webp</code></td><td>100.7 KB</td><td>System Breakdown 01 — Optics &amp; lens macro</td></tr>
+                <tr><td><code>public/assets/media/walkthrough/triple-monitor-rig.webp</code></td><td>74.3 KB</td><td>System Breakdown 03 — Triple-monitor desk rig</td></tr>
+                <tr><td><code>public/assets/media/walkthrough/rail-hardware-flatlay.webp</code></td><td>37.7 KB</td><td>System Breakdown 02 — Rail &amp; mechanical hardware flat-lay</td></tr>
+                <tr><td><code>public/assets/media/campus/eindhoven-map.webp</code></td><td>36.0 KB</td><td>About Us Google Maps location preview (<code>InteractiveLocationCard.tsx</code>)</td></tr>
+                <tr><td><code>public/assets/media/seo/og-preview.webp</code></td><td>35.8 KB</td><td>Social share preview (<code>og:image</code> / <code>twitter:image</code> in <code>index.html</code>)</td></tr>
+                <tr><td><code>public/assets/media/brand/waveiot-logo-dark.webp</code></td><td>11.2 KB</td><td>Dark brand logo (light backgrounds, JSON-LD, 3D wall plaque)</td></tr>
+                <tr><td><code>public/assets/media/brand/waveiot-logo-white.webp</code></td><td>4.4 KB</td><td>Light brand logo (dark hero header &amp; footer)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Bundled WebP Images (<code>src/assets/images/</code> — 26 files, 1.78 MB total)</h3>
+          <p>
+            All images in <code>src/assets/images/</code> are organized by page/section and imported via ES modules so Vite
+            adds content hashes for long-term immutable caching in <code>dist/assets/</code>:
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Path</th>
+                  <th>Size</th>
+                  <th>Path</th>
+                  <th>Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>about/hero-eindhoven.webp</code></td><td>64.5 KB</td><td><code>home/tip-motion-presets.webp</code></td><td>49.6 KB</td></tr>
+                <tr><td><code>about/netherlands-office.webp</code></td><td>132.5 KB</td><td><code>product/blueprint-architecture.webp</code></td><td>62.7 KB</td></tr>
+                <tr><td><code>about/studio-atelier.webp</code></td><td>42.4 KB</td><td><code>product/hero-curved-monitor.webp</code></td><td>31.7 KB</td></tr>
+                <tr><td><code>campus/boardwalk.webp</code></td><td>198.3 KB</td><td><code>product/live-gaze-workstation.webp</code></td><td>83.5 KB</td></tr>
+                <tr><td><code>campus/building-exterior.webp</code></td><td>184.7 KB</td><td><code>product/monitor-camera-clean.webp</code></td><td>27.7 KB</td></tr>
+                <tr><td><code>campus/studio-interior.webp</code></td><td>130.1 KB</td><td><code>product/optics-privacy.webp</code></td><td>35.6 KB</td></tr>
+                <tr><td><code>campus/waterfront.webp</code></td><td>126.9 KB</td><td><code>product/pupil-scanning.webp</code></td><td>59.1 KB</td></tr>
+                <tr><td><code>careers/embedded-firmware.webp</code></td><td>86.7 KB</td><td><code>scene-3d/alpine-forest.webp</code></td><td>85.3 KB</td></tr>
+                <tr><td><code>careers/hardware-growth.webp</code></td><td>90.9 KB</td><td><code>scene-3d/green-waterfall.webp</code></td><td>171.8 KB</td></tr>
+                <tr><td><code>careers/hero-optics.webp</code></td><td>32.8 KB</td><td><code>team/member-1.webp</code></td><td>37.1 KB</td></tr>
+                <tr><td><code>careers/hero-optics-mobile.webp</code></td><td>15.2 KB</td><td><code>team/member-2.webp</code></td><td>43.2 KB</td></tr>
+                <tr><td><code>home/hero-workstation.webp</code></td><td>29.7 KB</td><td><code>team/member-3.webp</code></td><td>43.9 KB</td></tr>
+                <tr><td><code>home/tip-camera-orbit.webp</code></td><td>28.4 KB</td><td><code>team/member-4.webp</code></td><td>31.4 KB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="callout info">
+            <strong>Asset Organization:</strong> Every bundled and static image is stored in clean WebP format and grouped by page/section (<code>home</code>, <code>product</code>, <code>about</code>, <code>campus</code>, <code>team</code>, <code>careers</code>, <code>scene-3d</code>, <code>brand</code>, <code>walkthrough</code>, <code>seo</code>).
+          </p>
+        </section>
+
+        <!-- 9. Express Server & REST APIs -->
+        <section id="backend" class="doc-section">
+          <h2>9. Express Backend, REST APIs &amp; Security</h2>
+          <p>
+            <code>server.ts</code> serves both the frontend application (Vite middleware in
+            development; pre-compressed static <code>dist/</code> bundle in production) and
+            the JSON REST API endpoints.
+          </p>
+
+          <h3>API Endpoints</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Method &amp; Route</th>
+                  <th>Purpose</th>
+                  <th>Protections</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>GET /api/health</code></td>
+                  <td>Liveness and Resend configuration status check.</td>
+                  <td>Read-only JSON response</td>
+                </tr>
+                <tr>
+                  <td><code>POST /api/contact</code></td>
+                  <td>Sends inquiries from the About Us contact form.</td>
+                  <td>16 KB JSON limit, field validation, CRLF stripping, HTML escaping, honeypot (<code>_website</code>), 8 req / 10 min rate limit, 24h duplicate guard</td>
+                </tr>
+                <tr>
+                  <td><code>POST /api/newsletter</code></td>
+                  <td>Handles newsletter subscriptions from the Home page.</td>
+                  <td>Same validation, rate limiting, honeypot &amp; duplicate guard</td>
+                </tr>
+                <tr>
+                  <td><code>POST /api/product-release</code></td>
+                  <td>Processes enterprise release dossier requests on the Product page.</td>
+                  <td>Same validation, rate limiting, honeypot &amp; duplicate guard</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Security Headers &amp; Compression</h3>
+          <div class="card-grid-2">
+            <div class="mini-card">
+              <h4>Security Policies</h4>
+              <ul>
+                <li><strong>Host Header Allowlist:</strong> Rejects unrecognized hosts with HTTP 403.</li>
+                <li><strong>CSP:</strong> Restrictive production policy (<code>script-src 'self'</code>, <code>object-src 'none'</code>, Google Fonts allowed).</li>
+                <li><strong>Transport &amp; Browser Headers:</strong> HSTS (1 yr), <code>nosniff</code>, <code>strict-origin-when-cross-origin</code>, restrictive <code>Permissions-Policy</code>, COOP.</li>
+                <li><strong>Path Guard:</strong> Blocks direct HTTP access to <code>.env</code>, <code>.git</code>, <code>package.json</code>, <code>server.ts</code>, <code>vite.config.ts</code>, and markdown files.</li>
+              </ul>
+            </div>
+            <div class="mini-card">
+              <h4>Performance &amp; Caching</h4>
+              <ul>
+                <li><strong>In-memory Compression Cache:</strong> Serves Brotli (<code>br</code>) or Gzip for HTML/JS/CSS/GLB/XML/TXT assets (&ge; 1 KB).</li>
+                <li><strong>Immutable Assets:</strong> <code>/assets/*</code> cached for <code>365d, immutable</code>.</li>
+                <li><strong>3D Model Caching:</strong> <code>/models/*</code> cached for <code>7d</code>.</li>
+                <li><strong>SPA Allowlist:</strong> Known routes return <code>200</code>; unknown routes serve <code>index.html</code> with HTTP <code>404</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Environment Variables (<code>.env.example</code>)</h3>
+          <pre><code>PORT="3000"
+NODE_ENV="production"
+APP_URL="https://waveiot.tech"
+ALLOWED_HOSTS="waveiot.tech,www.waveiot.tech"
+RESEND_API_KEY=""
+CONTACT_RECIPIENT_EMAIL="info@waveiot.tech"
+CONTACT_FROM_EMAIL="WaveIoT.tech &lt;onboarding@resend.dev&gt;"</code></pre>
+
+          <div class="callout warn">
+            <strong>Important for Email Delivery:</strong> Form validation, spam guards, and UI
+            states are complete, but live email delivery requires a valid
+            <code>RESEND_API_KEY</code> and a verified sender domain in Resend (SPF/DKIM DNS
+            records) configured in the production <code>.env</code> file.
+          </div>
+        </section>
+
+        <!-- 10. Local Setup & Production Deployment -->
+        <section id="deployment" class="doc-section">
+          <h2>10. Local Development &amp; Production Deployment</h2>
+
+          <h3>Local Setup</h3>
+          <pre><code># 1. Install dependencies cleanly
+npm ci
+
+# 2. Copy environment template (optional for local UI browsing)
+cp .env.example .env
+
+# 3. Run development server (http://localhost:3000)
+npm run dev
+
+# 4. Run strict TypeScript check &amp; production build
+npm run lint
+npm run build</code></pre>
+
+          <h3>Production Deployment (Ubuntu 24.04 LTS · Nginx · PM2 · SSL)</h3>
+          <p>
+            Recommended VPS specifications: <strong>4 vCPU, 4 GB RAM, 80 GB NVMe SSD,
+            Node.js 22 LTS</strong> (no server GPU needed).
+          </p>
+          <pre><code># On the production server inside the project directory:
+npm ci
+npm run lint &amp;&amp; npm run build
+
+# Configure .env with real ALLOWED_HOSTS, APP_URL, and RESEND_API_KEY
+nano .env
+
+# Start with PM2 (uses npx tsx for reliable TypeScript server execution)
+pm2 start "npx tsx server.ts" --name waveiot-web --env production
+pm2 save
+pm2 startup</code></pre>
+
+          <p>Example Nginx reverse proxy site config (with Certbot HTTPS):</p>
+          <pre><code>server {
+  listen 80;
+  server_name waveiot.tech www.waveiot.tech;
+
+  location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}</code></pre>
+        </section>
+
+        <!-- 11. Handover Checklist -->
+        <section id="handover" class="doc-section">
+          <h2>11. Production Handover Checklist</h2>
+          <ul class="checklist">
+            <li><span class="check-box"></span><span>Provision production server (Ubuntu 24.04 LTS, Node.js 22 LTS) and point DNS <code>A</code>/<code>AAAA</code> records for <code>waveiot.tech</code>.</span></li>
+            <li><span class="check-box"></span><span>Create production <code>.env</code> with <code>ALLOWED_HOSTS</code>, <code>APP_URL</code>, <code>RESEND_API_KEY</code>, <code>CONTACT_RECIPIENT_EMAIL</code>, and verified <code>CONTACT_FROM_EMAIL</code>.</span></li>
+            <li><span class="check-box"></span><span>Verify Resend domain SPF/DKIM records and test all three forms (Contact, Newsletter, Release Dossier).</span></li>
+            <li><span class="check-box"></span><span>Enable HTTPS via Certbot / Let's Encrypt behind Nginx (or Cloudflare proxy + CDN to offload the 4.50 MB <code>operator.glb</code> asset).</span></li>
+            <li><span class="check-box"></span><span>Confirm <code>npm run lint</code> and <code>npm run build</code> succeed with zero errors before starting PM2.</span></li>
+            <li><span class="check-box"></span><span>Optional maintenance: swap images in <code>src/assets/images/</code> or <code>public/assets/media/</code> (keep filenames or update references), then rebuild.</span></li>
+          </ul>
+          <div class="callout success">
+            <strong>Delivery Ready:</strong> All unused assets, obsolete internal reports, and
+            non-English documentation bundles have been removed from the application repository.
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          WaveIoT.tech Technical Handover Documentation · High Tech Campus 5, 5656 AE Eindhoven, Netherlands ·
+          <code>info@waveiot.tech</code>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
